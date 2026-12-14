@@ -1,0 +1,388 @@
+{
+ "density_2014_vs_2018": {
+  "RIB_A01_2014_laz_0.laz": {
+   "points": 6444112,
+   "ground_points": 79333,
+   "area_m2": 107692.0,
+   "pts_per_m2": 59.84,
+   "ground_per_m2": 0.737
+  },
+  "RIB_A01_2014_laz_1.laz": {
+   "points": 8067477,
+   "ground_points": 106256,
+   "area_m2": 151224.0,
+   "pts_per_m2": 53.35,
+   "ground_per_m2": 0.703
+  },
+  "RIB_A01_2014_laz_10.laz": {
+   "points": 73593166,
+   "ground_points": 668472,
+   "area_m2": 979728.0,
+   "pts_per_m2": 75.12,
+   "ground_per_m2": 0.682
+  },
+  "RIB_A01_2014_laz_11.laz": {
+   "points": 86198752,
+   "ground_points": 843749,
+   "area_m2": 1000000.0,
+   "pts_per_m2": 86.2,
+   "ground_per_m2": 0.844
+  },
+  "RIB_A01_2014_laz_12.laz": {
+   "points": 67974646,
+   "ground_points": 753802,
+   "area_m2": 994696.0,
+   "pts_per_m2": 68.34,
+   "ground_per_m2": 0.758
+  },
+  "RIB_A01_2014_laz_13.laz": {
+   "points": 28659688,
+   "ground_points": 313271,
+   "area_m2": 384980.0,
+   "pts_per_m2": 74.44,
+   "ground_per_m2": 0.814
+  },
+  "RIB_A01_2014_laz_14.laz": {
+   "points": 8087819,
+   "ground_points": 76837,
+   "area_m2": 119768.0,
+   "pts_per_m2": 67.53,
+   "ground_per_m2": 0.642
+  },
+  "RIB_A01_2014_laz_15.laz": {
+   "points": 69894475,
+   "ground_points": 691682,
+   "area_m2": 976272.0,
+   "pts_per_m2": 71.59,
+   "ground_per_m2": 0.708
+  },
+  "RIB_A01_2014_laz_16.laz": {
+   "points": 26247038,
+   "ground_points": 232163,
+   "area_m2": 335260.0,
+   "pts_per_m2": 78.29,
+   "ground_per_m2": 0.692
+  },
+  "RIB_A01_2014_laz_17.laz": {
+   "points": 23822103,
+   "ground_points": 281512,
+   "area_m2": 358764.0,
+   "pts_per_m2": 66.4,
+   "ground_per_m2": 0.785
+  },
+  "RIB_A01_2014_laz_2.laz": {
+   "points": 54856886,
+   "ground_points": 638265,
+   "area_m2": 883664.0,
+   "pts_per_m2": 62.08,
+   "ground_per_m2": 0.722
+  },
+  "RIB_A01_2014_laz_3.laz": {
+   "points": 17421827,
+   "ground_points": 180344,
+   "area_m2": 276176.0,
+   "pts_per_m2": 63.08,
+   "ground_per_m2": 0.653
+  },
+  "RIB_A01_2014_laz_4.laz": {
+   "points": 1354484,
+   "ground_points": 17589,
+   "area_m2": 32988.0,
+   "pts_per_m2": 41.06,
+   "ground_per_m2": 0.533
+  },
+  "RIB_A01_2014_laz_5.laz": {
+   "points": 18169113,
+   "ground_points": 183451,
+   "area_m2": 271476.0,
+   "pts_per_m2": 66.93,
+   "ground_per_m2": 0.676
+  },
+  "RIB_A01_2014_laz_6.laz": {
+   "points": 71815558,
+   "ground_points": 705164,
+   "area_m2": 965708.0,
+   "pts_per_m2": 74.37,
+   "ground_per_m2": 0.73
+  },
+  "RIB_A01_2014_laz_7.laz": {
+   "points": 72480746,
+   "ground_points": 797842,
+   "area_m2": 1004128.0,
+   "pts_per_m2": 72.18,
+   "ground_per_m2": 0.795
+  },
+  "RIB_A01_2014_laz_8.laz": {
+   "points": 63122328,
+   "ground_points": 722925,
+   "area_m2": 877744.0,
+   "pts_per_m2": 71.91,
+   "ground_per_m2": 0.824
+  },
+  "RIB_A01_2014_laz_9.laz": {
+   "points": 19594633,
+   "ground_points": 187288,
+   "area_m2": 305780.0,
+   "pts_per_m2": 64.08,
+   "ground_per_m2": 0.612
+  },
+  "RIB_A01_2018_LAS_11.laz": {
+   "points": 14603153,
+   "ground_points": 96718,
+   "area_m2": 623996.0,
+   "pts_per_m2": 23.4,
+   "ground_per_m2": 0.155
+  },
+  "RIB_A01_2018_LAS_12.laz": {
+   "points": 24575690,
+   "ground_points": 151360,
+   "area_m2": 958312.0,
+   "pts_per_m2": 25.64,
+   "ground_per_m2": 0.158
+  },
+  "RIB_A01_2018_LAS_4.laz": {
+   "points": 25458796,
+   "ground_points": 151546,
+   "area_m2": 1000000.0,
+   "pts_per_m2": 25.46,
+   "ground_per_m2": 0.152
+  },
+  "RIB_A01_2018_LAS_5.laz": {
+   "points": 6321014,
+   "ground_points": 45083,
+   "area_m2": 256416.0,
+   "pts_per_m2": 24.65,
+   "ground_per_m2": 0.176
+  }
+ },
+ "training_tiles_area_km2": 20.57,
+ "known_site_spacing_m": [
+  [
+   0,
+   167,
+   902,
+   32116,
+   32024
+  ],
+  [
+   167,
+   0,
+   761,
+   31957,
+   31862
+  ],
+  [
+   902,
+   761,
+   0,
+   31237,
+   31156
+  ],
+  [
+   32116,
+   31957,
+   31237,
+   0,
+   1626
+  ],
+  [
+   32024,
+   31862,
+   31156,
+   1626,
+   0
+  ]
+ ],
+ "known_sites_total_in_db": 961,
+ "known_sites_precise_lidar": 24,
+ "site1_canopy_height_p95_m": 31.4,
+ "site1_canopy_height_max_m": 56.6,
+ "round2": {
+  "holdout": [
+   [
+    "site A",
+    100.0
+   ],
+   [
+    "site B",
+    100.0
+   ],
+   [
+    "site C",
+    99.4
+   ],
+   [
+    "site D",
+    100.0
+   ],
+   [
+    "site E",
+    37.2
+   ]
+  ],
+  "place_holdout": [
+   [
+    "place 1",
+    "site A",
+    91.67
+   ],
+   [
+    "place 1",
+    "site B",
+    97.92
+   ],
+   [
+    "place 1",
+    "site C",
+    93.15
+   ],
+   [
+    "place 2",
+    "site D",
+    100.0
+   ],
+   [
+    "place 2",
+    "site E",
+    39.29
+   ]
+  ],
+  "n_hard_negatives": 240,
+  "scan_tiles": [
+   "ANT_A01_2011_laz_0",
+   "ANT_A01_2011_laz_1",
+   "ANT_A01_2011_laz_10",
+   "ANT_A01_2011_laz_11",
+   "ANT_A01_2011_laz_2",
+   "ANT_A01_2011_laz_3",
+   "ANT_A01_2011_laz_4",
+   "ANT_A01_2011_laz_5",
+   "ANT_A01_2011_laz_6",
+   "ANT_A01_2011_laz_7",
+   "ANT_A01_2011_laz_8",
+   "ANT_A01_2011_laz_9",
+   "FNA_A01_2013_laz_1",
+   "FNA_A01_2013_laz_10",
+   "FNA_A01_2013_laz_11",
+   "FNA_A01_2013_laz_12",
+   "FNA_A01_2013_laz_15",
+   "FNA_A01_2013_laz_16",
+   "FNA_A01_2013_laz_17",
+   "FNA_A01_2013_laz_18",
+   "FNA_A01_2013_laz_2",
+   "FNA_A01_2013_laz_3",
+   "FNA_A01_2013_laz_4",
+   "FNA_A01_2013_laz_5",
+   "FNA_A01_2013_laz_6",
+   "FNA_A01_2013_laz_7",
+   "FNA_A01_2013_laz_8",
+   "FNA_A01_2013_laz_9",
+   "JAM_A02_2013_laz_1",
+   "JAM_A02_2013_laz_2",
+   "JAM_A02_2013_laz_5",
+   "JAM_A02_2013_laz_6",
+   "JAM_A02_2013_laz_8",
+   "JAM_A03_2013_laz_0",
+   "JAM_A03_2013_laz_1",
+   "JAM_A03_2013_laz_10",
+   "JAM_A03_2013_laz_11",
+   "JAM_A03_2013_laz_13",
+   "JAM_A03_2013_laz_14",
+   "JAM_A03_2013_laz_16",
+   "JAM_A03_2013_laz_17",
+   "JAM_A03_2013_laz_18",
+   "JAM_A03_2013_laz_19",
+   "JAM_A03_2013_laz_2",
+   "JAM_A03_2013_laz_4",
+   "JAM_A03_2013_laz_5",
+   "JAM_A03_2013_laz_6",
+   "JAM_A03_2013_laz_7",
+   "JAM_A03_2013_laz_9",
+   "TAL_A01_2013_laz_1",
+   "TAL_A01_2013_laz_11",
+   "TAL_A01_2013_laz_2",
+   "TAL_A01_2013_laz_5",
+   "TAL_A01_2013_laz_6",
+   "TAL_A01_2013_laz_7",
+   "TAL_A01_2013_laz_9",
+   "TAP_A02_2012_laz_0",
+   "TAP_A02_2012_laz_1",
+   "TAP_A02_2012_laz_2",
+   "TAP_A02_2012_laz_4",
+   "TAP_A02_2012_laz_5",
+   "TAP_A02_2012_laz_6",
+   "TAP_A02_2012_laz_7",
+   "TAP_A03_2012_laz_0",
+   "TAP_A03_2012_laz_1",
+   "TAP_A03_2012_laz_10",
+   "TAP_A03_2012_laz_11",
+   "TAP_A03_2012_laz_12",
+   "TAP_A03_2012_laz_13",
+   "TAP_A03_2012_laz_14",
+   "TAP_A03_2012_laz_16",
+   "TAP_A03_2012_laz_3",
+   "TAP_A03_2012_laz_8"
+  ],
+  "n_tiles": 145,
+  "n_crops": 2172
+ },
+ "round2_scan_area_km2": 49.26,
+ "round2_scan_tiles": 73,
+ "round2_patches_scored_new_ground": 1559,
+ "round2_patches_scored_total": 2172,
+ "verify": {
+  "1": [
+   {
+    "flight_year": "2012",
+    "ground_hits_per_m2": 2.475,
+    "median_canopy_m": 1.3
+   },
+   {
+    "flight_year": "2013",
+    "ground_hits_per_m2": 1.218,
+    "median_canopy_m": 0.7
+   },
+   {
+    "flight_year": "2016",
+    "ground_hits_per_m2": 1.229,
+    "median_canopy_m": 0.5
+   },
+   {
+    "flight_year": "2018",
+    "ground_hits_per_m2": 0.786,
+    "median_canopy_m": 0.7
+   }
+  ],
+  "8": [
+   {
+    "flight_year": "2012",
+    "ground_hits_per_m2": 2.107,
+    "median_canopy_m": 9.1
+   },
+   {
+    "flight_year": "2013",
+    "ground_hits_per_m2": 0.815,
+    "median_canopy_m": 9.5
+   },
+   {
+    "flight_year": "2016",
+    "ground_hits_per_m2": 0.588,
+    "median_canopy_m": 2.2
+   },
+   {
+    "flight_year": "2018",
+    "ground_hits_per_m2": 0.438,
+    "median_canopy_m": 2.8
+   }
+  ]
+ },
+ "software": {
+  "python": "3.12.12",
+  "torch": "2.15.0",
+  "timm": "1.0.32",
+  "sklearn": "1.10.0",
+  "laspy": "2.7.0",
+  "rasterio": "1.5.2",
+  "model": "vit_small_patch14_dinov2.lvd142m"
+ }
+}

@@ -1,0 +1,5 @@
+*.laz
+*.tif
+data/
+*PRIVATE*
+.env
