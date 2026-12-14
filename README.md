@@ -1,125 +1,118 @@
 # Beneath the Canopy
 
-Searching public Amazon lidar for pre-Columbian earthworks with an off-the-shelf vision model on one Mac. This page is the technical record: the data, the methods, the measured results and the limits. The narrative version is in [STORY.md](STORY.md).
+### Can a home computer find a lost Amazon city under the trees?
 
-![Canopy, bare ground, local relief over a known earthwork](images/site1_reveal.png)
+![Peeling the forest away](images/04_forest_peel.gif)
 
-## Summary
+*Watch the forest melt away. What's left is the ground nobody has seen in centuries.*
 
-1. A bare-earth terrain pipeline built from public NASA lidar clearly shows a published geometric earthwork (a square enclosure with a causeway) under closed forest.
-2. A frozen DINOv2 image model plus a logistic regression, trained on 5 published earthworks, ranks a held-out site above 91.7 to 100% of empty forest patches for 4 of 5 sites when the whole place it belongs to is hidden. The fifth site ranks at 39%.
-3. A scan of 49.3 km² of new ground (73 usable tiles in Acre, Rondônia, Pará and Mato Grosso) produced no convincing new earthwork. The two most interesting candidates are real, repeatable ground features (seen in 4 independent flights), but they sit in cleared farmland and are most likely modern.
-4. Ground return density decides whether these features are visible at all. Over the same RIB survey area in Acre, the 2014 flight recorded a median of 0.72 ground returns per m², against 0.16 for the 2018 flight.
+---
 
-Every number on this page is produced by [code/metrics.py](code/metrics.py) and stored in [metrics.json](metrics.json).
+## The Amazon is lying to you
 
-## Data
+Fly over western Brazil and all you see is trees. Endless, unbroken green. Looks like nobody has ever lived there.
 
-| What | Source |
-|---|---|
-| Airborne lidar point clouds (LAZ, 1 km tiles) | dos-Santos et al., *LiDAR Surveys over Selected Forest Research Sites, Brazilian Amazon, 2008–2018*, ORNL DAAC dataset 1644, doi:10.3334/ORNLDAAC/1644. Free NASA Earthdata login required. |
-| Known earthwork locations (961 records, 24 of them precise lidar detections) | Peripato et al. 2023, *More than 10,000 pre-Columbian earthworks are still hidden throughout Amazonia*, Science 382, 103–109, doi:10.1126/science.ade2541. Data: Zenodo record 10214943 / GitHub Vperipato/ade2541, file `Database/Earthworks.rds`. |
-| Image model | DINOv2 ViT-S/14 (`vit_small_patch14_dinov2.lvd142m` via timm), Meta AI, frozen, run on CPU. |
+That's wrong.
 
-Only the 24 records labelled `TREES/INPE` are precise enough to train on. The rest carry coordinates rounded to arc-minutes (about 1.8 km) and were used only to keep known sites out of the negatives and out of the candidate list.
+Between roughly 2,600 and 1,200 years ago, people here dug giant shapes into the earth. Perfect squares. Huge circles. Long straight roads running between them. Some are the size of a city block. Then the people left, the forest grew back, and the whole thing vanished under a roof of leaves.
 
-## Methods
+How many are still hiding? A team writing in *Nature* in 2026 flew lasers over a strip of the region and found **432** of these earthworks. **396 of them had never been seen before.** Their best guess for the wider area is somewhere between **24,000 and 30,000.**
 
-**Terrain.** Points classified as ground (ASPRS class 2) are averaged into a 2 m grid. Gaps are filled from the nearest cell, and cells farther than 3 closing steps from real data are masked as no coverage. From that surface: local relief at two scales (surface minus its 17 px and 31 px moving mean, i.e. about 34 m and 62 m), sky-view factor (16 directions, 10 m radius) and positive/negative openness. Code: [code/terrain_stack.py](code/terrain_stack.py).
+So I asked a simple question. With only free public data and one Mac, can I find one of these myself?
 
-**Patches.** Each tile is cut into 160 × 160 px windows (320 m) on a 64 px (128 m) step. Windows with less than 85% real coverage are dropped. Each window becomes a 3-channel image (34 m relief, 62 m relief, sky-view factor), each channel stretched between its 5th and 95th percentile per tile.
+## Step 1: Shoot lasers through the leaves
 
-**Model.** Windows are resized to 224 px and embedded with frozen DINOv2 (384-dim, L2-normalised). A logistic regression (C = 1, balanced class weights) separates:
-- positives: windows centred on the 5 precise known sites that fall inside covered training tiles, with ±24 m shifts and all 8 rotations/reflections (192 windows);
-- negatives: every training window more than 600 m from any of the 961 known records (432 windows), plus 240 hard negatives (the 30 top false positives of a first round, mostly streams and a road, × 8 orientations).
+NASA has a library of laser scans flown over the Brazilian rainforest to measure how much carbon the trees hold. A plane fires millions of laser pulses down at the forest. Most bounce off leaves. But a few slip through the gaps and hit the dirt.
 
-Code: [code/detect2.py](code/detect2.py).
+Throw away every leaf hit, keep only the ground hits, and the forest disappears.
 
-**Evaluation.** Two hold-out tests, scored as the share of negative windows that rank below the held-out site (median over its augmented windows):
-- leave one site out;
-- leave one place out, where sites within 5 km of each other count as one place. This is the fair test, because sites in the same place look alike and share terrain.
+![Canopy, bare ground, relief](images/site1_reveal.png)
 
-**Candidate check.** For a candidate, every lidar tile in the collection that covers the same point (any year) is downloaded and processed the same way, together with canopy height (highest return minus ground). A feature present in independent flights is a real ground feature. Canopy height over it shows whether it lies under forest or in cleared land. Code: [code/verify.py](code/verify.py).
+**Left:** what the plane sees, just trees.
+**Middle:** the bare ground under the trees.
+**Right:** the same ground with the big hills flattened out so only small bumps show.
 
-## Results
+And there it is. **A perfect square, about 100 meters on a side, with a road running straight out of it.** Hidden under forest so thick you could walk right past it.
 
-### Training area
+This one was already known (researchers recorded it in 2023), which makes it the perfect test. My code found it without being told where to look.
 
-44 tiles from the RIB 2014, BON 2013 and HUM 2013 surveys in Acre (survey codes from the NASA dataset), 20.6 km² of usable coverage. The 5 usable known sites fall in 2 places: 3 in the BON survey (167 to 902 m apart) and 2 in the RIB survey (1,626 m apart). The places are about 31 km apart.
+## How deep is it buried?
 
-Canopy over the RIB square: 95th percentile height 31.4 m above ground.
+Here's a single slice straight through the forest at that spot. Every green dot is a laser hitting a leaf or branch. Every orange dot hit the ground.
 
-### Ground return density decides visibility
+![Side view through the forest](images/site1_slice.png)
 
-Same 440 m square around the known enclosure, processed identically (2 m mean ground, 62 m local relief). The 2018 side is a mosaic of the 4 tiles from that year that cover the spot. Median ground returns: 0.72 per m² in 2014 tiles against 0.16 in 2018 tiles.
+The trees stand about **31 meters tall**, roughly a 10-story building. The ancient ditch is down there in that thin orange line. No wonder nobody saw it from a plane.
 
-![2014 vs 2018, same processing](images/12_2014_vs_2018_fair.png)
+Here it is in 3D, with the height stretched 8 times so you can see the ditch:
 
-### Hold-out tests
+![3D spin](images/site1_3d_spin.gif)
 
-![Leave one site out](images/06_holdout_test.png)
+## The plot twist: the camera matters more than the AI
 
-![Leave one place out](images/07_place_holdout_test.png)
+The same patch of forest was scanned twice, once in **2014** and again in **2018**. Same trees. Same ditch. Same computer, same code.
 
-| Site | Place | Leave one site out | Leave one place out |
-|---|---|---|---|
-| A | BON | 100.0% | 91.7% |
-| B | BON | 100.0% | 97.9% |
-| C | BON | 99.4% | 93.2% |
-| D (the square) | RIB | 100.0% | 100.0% |
-| E | RIB | 37.2% | 39.3% |
+![2014 vs 2018](images/12_2014_vs_2018_fair.png)
 
-The site-level numbers are inflated by neighbouring sites in training. The place-level numbers are the honest estimate. At 91.7 to 97.9%, roughly 2 to 8 of every 100 empty forest patches still outrank a real earthwork, so the model is a ranking aid for a human, not a detector.
+In 2014 the square is crystal clear. In 2018 it's gone.
 
-### New ground
+Why? The 2014 plane got about **0.72 laser hits per square meter** all the way to the ground. The 2018 plane got about **0.16**, nearly five times fewer. Not enough light reached the dirt to draw the picture.
 
-101 tiles were requested from 7 flights (ANT, Floresta Estadual do Antimary, and TAL in Acre; JAM A02 and A03 in Rondônia; TAP A02 and A03 in Pará; FNA in Mato Grosso), all at least 5 km from any known record. 73 had usable coverage: 49.3 km² and 1,559 patches. Top 30 by score:
+So the most important thing in finding lost history isn't a smarter AI. It's how many lasers make it through the leaves.
 
-![Top 30 new-ground candidates](images/09_new_ground_top30.jpg)
+## Step 2: Teach a computer what to look for
 
-Visual review of all 30: straight roads and field boundaries (most of the Mato Grosso picks), crop rows, streams and gullies, and round depressions. None shows the closed ditch geometry of the known sites under forest.
+Now the fun part. I took a free image AI called DINOv2 (made by Meta, never trained on anything archaeological) and showed it the 5 known earthworks in my area. Then I asked it to score every 320 meter patch of forest: does this look like those?
 
-Candidates 1 and 8 (both in the TAP A02 survey, Pará) were checked against every flight over the same spot:
+But I wanted a fair test, not a magic trick. Those 5 sites are really just 2 places, about 31 km apart. So I hid an entire place from the AI, trained it only on the other one, and checked whether it could still pick out the hidden place's earthworks from empty forest.
 
-![Candidate 1 in four flights](images/10_verify_candidate1.png)
+![Hide a whole place](images/07_place_holdout_test.png)
 
-![Candidate 8 in four flights](images/11_verify_candidate8.png)
+**4 out of 5 times it nailed it**, ranking the hidden earthwork above 91.7 to 100% of plain forest. **It completely missed the fifth.**
 
-| Candidate | Flights showing it | Median canopy over it |
-|---|---|---|
-| 1 | 2012, 2013, 2016, 2018 | 0.5 to 1.3 m |
-| 8 | 2012, 2013, 2016, 2018 | 2.2 to 9.5 m |
+That's the honest verdict: great at pointing a human toward the right spots, not good enough to trust on its own.
 
-Both are persistent ground features, so they are not processing noise. Both lie in cleared or regrowing land next to straight field edges and round hollows that look like dug ponds, so a modern origin is the most likely explanation. They stay unresolved, not discoveries.
+## Step 3: Go hunting
 
-## Limitations
+Then I pointed it at new ground: **49 square kilometers** of forest across four Brazilian states, all at least 5 km from any recorded earthwork. It scored **1,559 patches.** Here are its top 30 picks:
 
-1. Five training sites in two places is a very small sample. The hold-out numbers have wide uncertainty and should not be read as a general accuracy.
-2. The negatives assume no unknown earthworks in the training tiles. Any that exist would be taught as "not an earthwork".
-3. Ground return density varies between flights by a factor of 4 or more and strongly limits what can be seen. Tiles with sparse ground returns can hide real features.
-4. The model was never trained on archaeology. It measures visual similarity to 5 examples.
-5. Lidar shape alone cannot date a feature or prove it is human-made. That needs fieldwork, excavation and dating by specialists.
-6. Exact coordinates are kept out of this repository on purpose, to avoid exposing unprotected sites.
+![Top 30 picks](images/09_new_ground_top30.jpg)
 
-## Reproduce
+Most turned out to be modern. Logging roads. Field edges. Crop rows. Winding streams that curve just like ancient ditches and fool the AI.
 
-```
-python3.12 -m venv .venv && .venv/bin/pip install rasterio "laspy[lazrs]" pyreadr pyproj numpy scipy pandas matplotlib pillow torch timm scikit-learn
-# Earthdata login in ~/.netrc (machine urs.earthdata.nasa.gov)
-RES=2 AGG=mean TAG=_2m python code/run_test.py <tile.laz ...>    # download + terrain
-python code/detect.py     # round 1, produces the hard negatives
-python code/detect2.py    # round 2 with hold-out tests and new-ground ranking
-python code/verify.py 1 8 # multi-flight check of candidates
-python code/compare.py    # 2014 vs 2018 side by side
-python code/metrics.py    # every number on this page
-```
+But two in the state of Pará looked strange. Rectangles with raised edges.
 
-Software used: Python 3.12.12, torch 2.15.0, timm 1.0.32, scikit-learn 1.10.0, laspy 2.7.0, rasterio 1.5.2.
+## Real, or a trick of the data?
 
-## Related work
+Here's a neat trick for testing that. NASA flew over the same spots four times: **2012, 2013, 2016 and 2018.** If a shape is just noise, it won't show up in all four. If it's really in the ground, it will.
 
-Pärssinen et al. 2026, *Over 20,000 precolonial earthworks in the Southwest Amazonia*, Nature, doi:10.1038/s41586-026-10835-7. That survey covered 4,497 km² with lidar and recorded 432 earthworks, 396 of them previously undocumented. The authors estimate 24,000 to 30,000 earthworks for the roughly 183,000 km² Aquiry region (an extrapolation, not a count).
+![Candidate 1 across four flights](images/10_verify_candidate1.png)
 
-## License
+Both shapes showed up in **all four flights.** They're real!
 
-Code: MIT. Text and images: CC BY 4.0, credit Matt Macosko. See [LICENSE](LICENSE).
+But look at the bottom row. That's the height of the trees on top, and there basically aren't any (less than 10 meters, often under 1). These sit in cleared farmland, right next to straight field edges and round holes that look like dug cattle ponds. Most likely, a farmer made them, not an ancient civilization.
+
+No lost city this time.
+
+## So what did we actually learn?
+
+1. **You really can see through the rainforest from your desk.** Free NASA data plus a free AI revealed an ancient earthwork under a 10-story canopy, on one Mac.
+2. **The scan matters more than the AI.** The same ditch is obvious in one flight and invisible in another.
+3. **AI is a great bloodhound and a bad judge.** It sniffs out the right places, but a human still has to look.
+4. **Check every flight.** Seeing a shape in several separate scans is a cheap way to tell real ground from noise.
+
+## Have others done this?
+
+Yes, and that's worth saying out loud. The team that recorded these 5 earthworks in 2023 found them in these same NASA scans. Other researchers have built automatic geoglyph finders from laser scans (2022). And in 2025 OpenAI ran a public challenge that sent teams with AI hunting through Amazon laser data. This project is one person's honest try at the same question, with every result shown, including the misses.
+
+## One rule we kept
+
+Ancient sites that nobody protects get looted, so this project **never publishes exact locations.** Anything promising goes to Brazilian archaeologists, not the internet.
+
+---
+
+**Want the nerdy version?** Every method, setting and number is in [SCIENCE.md](SCIENCE.md), and every figure on this page comes from code in [code/](code/) that writes [metrics.json](metrics.json).
+
+**Data:** NASA ORNL DAAC laser scans (doi:10.3334/ORNLDAAC/1644) · known earthworks from Peripato et al. 2023, *Science* · regional count from Pärssinen et al. 2026, *Nature*.
+
+**License:** code MIT, text and images CC BY 4.0, credit Matt Macosko. See [LICENSE](LICENSE).
