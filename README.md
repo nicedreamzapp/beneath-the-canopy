@@ -6,6 +6,12 @@
 
 *Watch the forest melt away. What's left is the ground nobody has seen in centuries.*
 
+## Film: The Tallest Trees on Earth
+
+[![The Tallest Trees on Earth](https://img.youtube.com/vi/3gmaXYDsmx0/maxresdefault.jpg)](https://www.youtube.com/watch?v=3gmaXYDsmx0)
+
+A short documentary made from this lidar work, rendered locally on an M5 Mac.
+
 ---
 
 ## The Amazon is lying to you
